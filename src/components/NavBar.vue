@@ -24,12 +24,49 @@
         <span class="nav-dot"></span> {{ entities[key].label }}
       </RouterLink>
     </div>
+
+    <div class="user-box" v-if="state.usuario">
+      <div class="user-info">
+        <div class="user-name">{{ state.usuario.nombre_usuario }}</div>
+        <span class="badge badge-on">{{ state.usuario.rol }}</span>
+      </div>
+      <button class="btn btn-sm" style="width: 100%; justify-content: center; margin-top: 10px;" @click="onLogout">
+        Cerrar sesion
+      </button>
+    </div>
   </aside>
 </template>
 
 <script setup>
-import { RouterLink, useRoute } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { entities, navGroups } from '../config/entities';
+import { useAuthStore } from '../store/auth';
 
 const route = useRoute();
+const router = useRouter();
+const { state, logout } = useAuthStore();
+
+function onLogout() {
+  logout();
+  router.push('/login');
+}
 </script>
+
+<style scoped>
+.user-box {
+  margin-top: auto;
+  padding: 14px 10px 4px 10px;
+  border-top: 1px solid var(--border);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+</style>
